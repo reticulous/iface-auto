@@ -754,10 +754,11 @@ static void autoRxTaskMain(void*) {
 static void cliAuto(const char* args) {
     if (args && strcmp(args, "help") == 0) { cliPrintf("%-*s AutoInterface status; up/down; peers\n", CLI_HELP_COL, "auto [...]"); return; }
     if (args && cliWantsHelp(args)) {
-        cliPrintf("%-*s AutoInterface status\n",   CLI_HELP_COL, "auto");
-        cliPrintf("%-*s enable/disable\n",         CLI_HELP_COL, "auto up|down");
-        cliPrintf("%-*s list discovered peers\n",  CLI_HELP_COL, "auto peers");
-        cliPrintf("%-*s direct RNS peers (-v for detail)\n", CLI_HELP_COL, "auto n[eighbors]");
+        cliPrintf("usage: auto [up|down|peers|n[eighbors] [-v]]\n");
+        cliPrintf("  (no args)          state, group, multicast address, peer count, rx/tx counters\n");
+        cliPrintf("  up | down          enable/disable AutoInterface (s.auto.enable)\n");
+        cliPrintf("  peers              discovered link-local peers, last heard\n");
+        cliPrintf("  n[eighbors] [-v]   direct RNS peers over AutoInterface (-v for detail)\n");
         return;
     }
     /* `peers` is the LAN: which link-local addresses are talking to us.
